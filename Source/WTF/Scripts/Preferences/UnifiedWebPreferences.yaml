@@ -7426,6 +7426,7 @@ SpeechRecognitionEnabled:
       default: false
     WebKit:
       "HAVE(SPEECHRECOGNIZER) && ENABLE(MEDIA_STREAM)": true
+      "USE(GSTREAMER) && ENABLE(MEDIA_STREAM)": true
       default: false
     WebCore:
       default: false

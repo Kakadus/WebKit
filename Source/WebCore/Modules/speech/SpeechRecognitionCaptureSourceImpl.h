@@ -33,7 +33,7 @@
 #include <wtf/Lock.h>
 #include <wtf/TZoneMalloc.h>
 
-#if PLATFORM(COCOA)
+#if PLATFORM(COCOA) || (USE(GSTREAMER) && USE(WHISPER))
 #include <WebCore/AudioSampleDataSource.h>
 #endif
 
@@ -82,6 +82,8 @@ private:
 
 #if PLATFORM(COCOA)
     void pullSamplesAndCallDataCallback(AudioSampleDataSource*, const WTF::MediaTime&, const CAAudioStreamDescription&, size_t sampleCount);
+#elif USE(GSTREAMER) && USE(WHISPER)
+    void pullSamplesAndCallDataCallback(AudioSampleDataSource*, const WTF::MediaTime&, const GStreamerAudioStreamDescription&, size_t sampleCount);
 #endif
 
     // RealtimeMediaSourceObserver
@@ -94,7 +96,7 @@ private:
     StateUpdateCallback m_stateUpdateCallback;
     const Ref<RealtimeMediaSource> m_source;
 
-#if PLATFORM(COCOA)
+#if PLATFORM(COCOA) || (USE(GSTREAMER) && USE(WHISPER))
     RefPtr<AudioSampleDataSource> m_dataSource WTF_GUARDED_BY_LOCK(m_dataSourceLock);
     Lock m_dataSourceLock;
 #endif
