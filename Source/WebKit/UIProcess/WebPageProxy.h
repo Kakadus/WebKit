@@ -27,6 +27,7 @@
 
 #include "APIObject.h"
 #include "MessageReceiver.h"
+#include "MessageSender.h"
 #include <WebCore/BoxExtents.h>
 #include <WebCore/CryptoKeyData.h>
 #include <WebCore/FrameIdentifier.h>
@@ -116,7 +117,6 @@ enum class HysteresisState : bool;
 namespace WebCore {
 
 class AuthenticationChallenge;
-class CaptureDevice;
 class CertificateInfo;
 class Color;
 class ContentFilterUnblockHandler;
@@ -2243,6 +2243,7 @@ public:
 
 #if ENABLE(MEDIA_STREAM) && USE(GSTREAMER)
     void setMockCaptureDevicesInterrupted(bool isCameraInterrupted, bool isMicrophoneInterrupted);
+    void requestSpeechRecognitionPermission(WebCore::SpeechRecognitionRequest&, std::optional<WebCore::CaptureDevice>&&, SpeechRecognitionPermissionRequestCallback&&);
 #endif
 
     bool isHandlingPreventableTouchStart() const { return m_handlingPreventableTouchStartCount; }
@@ -3880,6 +3881,10 @@ RefPtr<SpeechRecognitionPermissionManager> protectedSpeechRecognitionPermissionM
 
 #if HAVE(AUDIT_TOKEN)
     std::optional<audit_token_t> m_presentingApplicationAuditToken;
+#endif
+
+#if ENABLE(MEDIA_STREAM) && USE(GSTREAMER)
+    std::optional<WebCore::CaptureDevice> m_captureDevice;
 #endif
 
     RefPtr<WebPageProxyTesting> m_pageForTesting;

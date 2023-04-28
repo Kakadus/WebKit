@@ -96,6 +96,7 @@ struct NotificationData;
 struct PluginInfo;
 struct PrewarmInformation;
 struct WebProcessCreationParameters;
+struct SpeechRecognitionError;
 class SecurityOriginData;
 struct WrappedCryptoKey;
 
@@ -478,7 +479,11 @@ public:
     static void muteCaptureInPagesExcept(WebCore::PageIdentifier);
     SpeechRecognitionRemoteRealtimeMediaSourceManager& ensureSpeechRecognitionRemoteRealtimeMediaSourceManager();
     RefPtr<SpeechRecognitionRemoteRealtimeMediaSourceManager> protectedSpeechRecognitionRemoteRealtimeMediaSourceManager();
+#if USE(GSTREAMER)
+    void requestToMuteCaptureInPagesExcept(WebCore::PageIdentifier);
 #endif
+#endif
+
     void pageMutedStateChanged(WebCore::PageIdentifier, WebCore::MediaProducerMutedStateFlags);
     void pageIsBecomingInvisible(WebCore::PageIdentifier);
 
@@ -654,6 +659,9 @@ private:
 
     void createSpeechRecognitionServer(SpeechRecognitionServerIdentifier);
     void destroySpeechRecognitionServer(SpeechRecognitionServerIdentifier);
+#if USE(GSTREAMER)
+    void requestSpeechRecognitionPermission(SpeechRecognitionServerIdentifier, const WebCore::SpeechRecognitionRequestInfo&, std::optional<WebCore::CaptureDevice>, CompletionHandler<void(std::optional<WebCore::SpeechRecognitionError>&&)>&&);
+#endif
 
     void systemBeep();
     
